@@ -1,0 +1,15 @@
+- shell: ps -aux | grep -i dotnet | grep -v grep | awk '{print $2}' | xargs kill -9
+  when: acao == "stopped"
+  become: yes
+  become_user: "root"
+  vars:
+    ansible_become_password: "{{ pass }}"
+
+- shell: source /opt/rh/rh-dotnet22/enable && nohup dotnet UploadXmlTiss.dll &
+  args:
+      chdir: /opt/upload-xmltiss
+  when: acao == "started"
+  become: yes
+  become_user: "root"
+  vars:
+    ansible_become_password: "{{ pass }}"

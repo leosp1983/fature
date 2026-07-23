@@ -1,0 +1,13 @@
+- win_service:
+    name: "{{ item }}"
+    start_mode: auto
+    state: "{{ acao }}"
+  with_items:
+    - Dativa.PosProcControllerService_01         
+    - Dativa.ProcessaLogService                  
+    - Orizon.ImportadorGuiaAutorizada            
+    - Orizon.ImportadorPlataforma                
+    - Orizon.MrmDatabaseSync                     
+    - Orizon.Sincronizador.Plataforma            
+    - Orizon.Sincronizador.Plataforma.Retorno    
+    - ServicoEntregaRetiradaArquivos

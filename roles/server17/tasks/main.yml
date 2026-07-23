@@ -1,0 +1,9 @@
+- win_service:
+    name: "{{ item }}"
+    start_mode: auto
+    state: "{{ acao }}"
+  with_items:
+    - Dativa.SchedulerControllerService
+    - Orizon.CredenciamentoCabesp
+    - Orizon.EntregaBradesco   
+    - Orizon.RRG.Mediservice

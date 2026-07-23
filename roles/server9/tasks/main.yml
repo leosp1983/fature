@@ -1,0 +1,15 @@
+- win_service:
+    name: "{{ item }}"
+    start_mode: auto
+    state: "{{ acao }}"
+  with_items:
+    - Dativa.LoaderController_Paralelo
+    - Dativa.LoaderController_PreProc_01
+    - Dativa.LoaderController_PreProc_02
+    - Dativa.LoaderController_PreProc_03
+    - Dativa.LoaderController_PreProc_04
+    - Dativa.LoaderController_PreProc_05
+    - Orizon.Queue.MotorEnviar.PREPROC
+    - Orizon.Queue.MotorEnviar.PREPROC.Paralelo
+    - Orizon.Queue.MotorRetorno.Paralelo
+    - W3SVC

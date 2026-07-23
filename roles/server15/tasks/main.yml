@@ -1,0 +1,12 @@
+- win_service:
+    name: "{{ item }}"
+    start_mode: auto
+    state: "{{ acao }}"
+  with_items:
+    - Dativa.PosProcControllerService_01
+    - Dativa.PosProcControllerService_02
+    - Dativa.PosProcControllerService_03
+    - Dativa.PosProcControllerService_04
+    - Dativa.PosProcControllerService_05
+    - Dativa.PosProcControllerService_06
+    - Dativa.PosProcControllerService_07

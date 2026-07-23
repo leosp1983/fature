@@ -1,0 +1,12 @@
+- win_service:
+    name: "{{ item }}"
+    start_mode: auto
+    state: "{{ acao }}"
+  with_items:
+    - Orizon.Queue.MotorEnviar_01   
+    - Orizon.Queue.MotorEnviar_02
+    - Orizon.Queue.MotorEnviar_03
+    - Orizon.Queue.MotorEnviar_04
+    - Orizon.Queue.MotorEnviar_05
+    - Orizon.Queue.MotorRetorno   
+    - W3SVC

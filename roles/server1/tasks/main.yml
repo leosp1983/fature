@@ -1,0 +1,11 @@
+- service:
+    name: "{{item}}"
+    state: "{{acao}}"
+    enabled: yes
+  with_items:
+    - dmsf-ad
+    - dmsf-motor
+  become: yes
+  become_user: "root"
+  vars:
+    ansible_become_password: "{{ pass }}"

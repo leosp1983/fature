@@ -1,0 +1,14 @@
+- win_service:
+    name: "{{ item }}"
+    start_mode: auto
+    state: "{{ acao }}"
+  with_items:
+    - Orizon.Mover.FTP                  
+    - Orizon.RRG.Carregador_01          
+    - Orizon.RRG.EntregaRetiradaArquivos
+    - Orizon.RRG.EnviaFaseProtocolo     
+    - Orizon.RRG.Exportador_01          
+    - Orizon.RRG.FaseProtocolo.Consulta 
+    - Orizon.RRG.GeradorSolicitacao     
+    - Orizon.RRG.PreLoad                
+    - ServicoEntregaRetiradaArquivos  

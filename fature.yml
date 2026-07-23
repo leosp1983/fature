@@ -1,0 +1,152 @@
+---
+- hosts: vcenter
+  gather_facts: no
+
+  tasks:
+
+  - name: Ligando os servidores
+    include_role:
+      name: vcenteron
+    when: acao == "started"
+
+- hosts: "{{ fature }}:!windows"
+  gather_facts: yes
+
+  tasks:
+
+  - name: Administração dos serviços da server16.example.local
+    include_role:
+      name: server16
+    when:
+     - ansible_hostname == "server16"
+     - validaservico == "SIM"
+
+  - name: Administração dos serviços da server12(01 e 02).example.local
+    include_role:
+      name: server12
+    when:
+     - ansible_hostname == "server12a" or ansible_hostname == "server12b"
+     - validaservico == "SIM"
+
+  - name: Administração dos serviços da server1(05,06,07 e 08).example.local
+    include_role:
+      name: server1
+    when:
+     - ansible_hostname == "server1a" or ansible_hostname == "server1b" or ansible_hostname == "server1c" or ansible_hostname == "server1d"
+     - validaservico == "SIM"
+
+- hosts: "{{ fature }}:!linux"
+  gather_facts: yes
+  vars:
+    ansible_connection: winrm
+    ansible_winrm_server_cert_validation: ignore
+
+  tasks:
+
+  # - name: Administração dos serviços das server15.example.local
+  #   include_role:
+  #     name: server15
+  #   when:
+  #     - ansible_hostname == "SERVER15A" or ansible_hostname == "SERVER15B" or ansible_hostname == "SERVER15C" or ansible_hostname == "SERVER15D"
+  #     - validaservico == "SIM"
+
+  - name: Administração dos serviços da server2.example.local
+    include_role:
+      name: server2
+    when:
+     - ansible_hostname == "SERVER2"
+     - validaservico == "SIM"
+
+  - name: Administração dos serviços da server3.example.local
+    include_role:
+      name: server3
+    when:
+     - ansible_hostname == "SERVER3"
+     - validaservico == "SIM"
+
+  - name: Administração dos serviços da server4.example.local
+    include_role:
+      name: server4
+    when:
+     - ansible_hostname == "SERVER4"
+     - validaservico == "SIM"
+
+  - name: Administração dos serviços da server5.example.local
+    include_role:
+      name: server5
+    when:
+     - ansible_hostname == "SERVER5"
+     - validaservico == "SIM"
+
+  - name: Administração dos serviços da server6.example.local
+    include_role:
+      name: server6
+    when:
+     - ansible_hostname == "SERVER6"
+     - validaservico == "SIM"
+
+  - name: Administração dos serviços da server7.example.local
+    include_role:
+      name: server7
+    when:
+     - ansible_hostname == "SERVER7A" or ansible_hostname == "SERVER7B"
+     - validaservico == "SIM"
+
+  - name: Administração dos serviços da server11.example.local
+    include_role:
+      name: server11
+    when:
+     - ansible_hostname == "SERVER11A" or ansible_hostname == "SERVER11B"
+     - validaservico == "SIM"
+
+  - name: Administração dos serviços da server14.example.local
+    include_role:
+      name: server14
+    when:
+     - ansible_hostname == "SERVER14"
+     - validaservico == "SIM"
+
+  - name: Administração dos serviços da server13.example.local
+    include_role:
+      name: server13
+    when:
+     - ansible_hostname == "SERVER13"
+     - validaservico == "SIM"
+
+  - name: Administração dos serviços da server10.example-b.dom
+    include_role:
+      name: server10
+    when:
+     - ansible_hostname == "SERVER10"
+     - validaservico == "SIM"
+
+  - name: Administração dos serviços da server17.example.local
+    include_role:
+      name: server17
+    when:
+     - ansible_hostname == "SERVER17C"
+     - validaservico == "SIM"
+
+  - name: Administração dos serviços da server8.example.local
+    include_role:
+      name: server8
+    when:
+     - ansible_hostname == "SERVER8A" or ansible_hostname == "SERVER8B" or ansible_hostname == "SERVER8C" or ansible_hostname == "SERVER8D"
+     - validaservico == "SIM"
+
+  - name: Administração dos serviços da server9.example.local
+    include_role:
+      name: server9
+    when:
+     - ansible_hostname == "SERVER9A" or ansible_hostname == "SERVER9B"
+     - validaservico == "SIM"
+
+- hosts: vcenter
+  gather_facts: no
+
+  tasks:
+
+  - name: Ligando os servidores
+    include_role:
+      name: vcenter
+    when: acao == "stopped"

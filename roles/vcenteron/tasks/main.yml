@@ -1,0 +1,42 @@
+- vmware_guest_powerstate:
+    hostname: "{{ vcenter_host }}"
+    username: "{{ vcenter_user }}"
+    password: "{{ vcenter_pass }}"
+    validate_certs: no
+    name: "{{item}}"
+    state: powered-on
+  with_items:
+    - SERVER16
+    - SERVER1A
+    - SERVER1B
+    - SERVER1C
+    - SERVER1D
+    - SERVER2
+    - SERVER3
+    - SERVER4
+    - SERVER5
+    - SERVER6
+    - SERVER7A
+    - SERVER7B
+    - SERVER11A
+    - SERVER11B
+    - SERVER14
+    - SERVER13
+    - SERVER10
+    - SERVER17A
+    - SERVER17B
+    - SERVER17C
+    - SERVER8A
+    - SERVER8B
+    - SERVER8C
+    - SERVER8D
+    - SERVER9A
+    - SERVER9B
+    - SERVER12A
+    - SERVER12B
+    - SERVER18A
+    - SERVER18B
+  when: acao == "started"
+
+- pause:
+    minutes: 5

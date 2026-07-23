@@ -1,0 +1,15 @@
+- shell: ps -aux | grep -i java | grep -v grep | awk '{print $2}' | xargs kill -9
+  when: acao == "stopped"
+  become: yes
+  become_user: "root"
+  vars:
+    ansible_become_password: "{{ pass }}"
+
+- shell: nohup ./start.sh &
+  args:
+      chdir: /opt/jboss
+  when: acao == "started"
+  become: yes
+  become_user: "root"
+  vars:
+    ansible_become_password: "{{ pass }}"

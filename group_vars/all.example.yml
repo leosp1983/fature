@@ -1,0 +1,8 @@
+# Copie este arquivo para "group_vars/all", preencha com os valores reais
+# e criptografe com "ansible-vault encrypt group_vars/all" antes de usar.
+# O arquivo "group_vars/all" real nunca deve ser commitado (veja .gitignore).
+
+vcenter_user: svc_vcenter_account
+vcenter_pass: CHANGE_ME
+
+pass: CHANGE_ME
